@@ -1,0 +1,138 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ----------------------------------------------------
+// MODELOS CORE
+// ----------------------------------------------------
+
+// Tabela Login (User)
+model User {
+  id        Int      @id @default(autoincrement())
+  usuario   String   @unique
+  senhaHash String
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Tabela Aluno
+model Aluno {
+  id            Int            @id @default(autoincrement())
+
+  // nomeAluno: O tipo String no SQLite é flexível e armazena até 50 caracteres (ou mais)
+  nomeAluno     String
+
+  // idadeAluno: Int é suficiente para armazenar 2 dígitos
+  idadeAluno    Int
+
+  // Relacionamento com a Tabela Serie
+  serieId       Int
+  serie         Serie          @relation(fields: [serieId], references: [id])
+
+  atividades    Atividade[]
+  avaliacoes    AvaliacaoFinal[]
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Tabela Serie
+model Serie {
+  id             Int              @id @default(autoincrement())
+
+  // nomeDaSerie: String no SQLite
+  nomeDaSerie    String           @unique
+
+  alunos         Aluno[]
+  planosDeAula   PlanodeAula[]
+  avaliacoes     AvaliacaoFinal[]
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// ----------------------------------------------------
+// TABELAS DE GESTÃO E CONTEÚDO
+// ----------------------------------------------------
+
+// Tabela PlanodeAula
+model PlanodeAula {
+  id                 Int      @id @default(autoincrement())
+
+  dataPlanoDeAula    DateTime
+
+  // anotacoes: String no SQLite é suficiente para 300 caracteres
+  anotacoes          String
+
+  arquivoPlanoDeAula String?
+
+  serieId            Int
+  serie              Serie    @relation(fields: [serieId], references: [id])
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+// Tabela Atividade 
+model Atividade {
+  id                   Int      @id @default(autoincrement())
+
+  // nomeAtividade: String no SQLite
+  nomeAtividade        String
+
+  // notaAtividade: Float é o tipo correto
+  notaAtividade        Float
+
+  // **NOVO CAMPO:** Para a nota corrigida, pode ser NULL (opcional).
+  notaCorrigida        Float? // Adicionado '?' para permitir NULL no DB
+
+  dataInicioAtividade  DateTime
+  dataFimAtividade     DateTime
+
+  // observacao: String no SQLite
+  observacao           String
+
+  arquivoAtividade     String?
+
+  alunoId              Int
+  aluno                Aluno    @relation(fields: [alunoId], references: [id])
+
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+
+// Tabela AvaliacaoFinal
+model AvaliacaoFinal {
+  id                 Int      @id @default(autoincrement())
+
+  serieId            Int
+  serie              Serie    @relation(fields: [serieId], references: [id])
+
+  alunoId            Int
+  aluno              Aluno    @relation(fields: [alunoId], references: [id])
+
+  // mediaAtividade: Float é o tipo correto
+  mediaAtividade     Float
+
+  // resumoAtividades: String no SQLite é suficiente para texto longo.
+  resumoAtividades   String
+
+  // CORREÇÃO: ADICIONADO o campo dataAvaliacao para uso na API
+  dataAvaliacao      DateTime
+
+  // Define a combinação de serieId e alunoId como única (uma avaliação final por aluno por série)
+  @@unique([serieId, alunoId])
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}

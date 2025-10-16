@@ -1,0 +1,103 @@
+/* Container principal (para centralizar na tela) */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #f4f7f6;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Cartão do Formulário */
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Título */
+.title {
+  text-align: center;
+  color: #1e293b;
+  margin-bottom: 30px;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Formulário */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grupo Label + Input */
+.inputGroup {
+  display: flex; 
+  align-items: center; 
+  gap: 15px; 
+  margin-bottom: 15px; 
+}
+
+/* Label */
+.label {
+  font-weight: 500;
+  color: #333;
+  min-width: 60px; 
+  text-align: right; 
+  font-size: 1rem;
+}
+
+/* Campo de Input (Text Box) */
+.input {
+  flex-grow: 1; 
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+  
+  /* CORREÇÃO: Define a cor do texto digitado como preta */
+  color: #000; 
+  background-color: #fff; /* Garante que o fundo seja branco */
+}
+
+.input:focus {
+  border-color: #3b82f6; /* Azul do Tailwind para foco */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Botões */
+.primaryButton, .secondaryButton {
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  margin-top: 10px;
+  border: none;
+}
+
+.primaryButton {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.primaryButton:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.secondaryButton {
+  background: none;
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+}
+
+.secondaryButton:hover {
+  background-color: #eff6ff;
+}
